@@ -1,0 +1,171 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #181922;
+  --body: #30313c;
+  --muted: #5b5d6b;
+  --line: #e3e4eb;
+  --edge: #c9cbd5;
+  --accent: #ae166e;
+  --wash: #fbf2f8;
+  --panel: #f7f7fa;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17181d;
+  --ink: #faf9fc;
+  --body: #e1e1ea;
+  --muted: #b9b9c6;
+  --line: #393a46;
+  --edge: #555665;
+  --accent: #ff8bc9;
+  --wash: #3d2336;
+  --panel: #23252e;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--body);
+  font: 1rem/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap {width:min(956px, 90%); margin-inline:auto}
+h1,h2,h3,p,dl,dd {margin:0}
+h1,h2,h3 {color:var(--ink)}
+h1 {font-size:2.55rem; line-height:1.17; font-weight:680; letter-spacing:-.04em}
+h2 {display:flex; align-items:center; gap:1.2rem; font-size:1.68rem; line-height:1.3; font-weight:630; letter-spacing:-.032em; margin-bottom:1.4rem}
+h2::after {content:""; flex:1; height:1px; background:var(--line)}
+h3 {font-size:1.15rem; font-weight:640; line-height:1.38; letter-spacing:-.018em}
+a {color:var(--accent); text-decoration:none}
+a:hover {text-decoration:underline; text-underline-offset:.2em}
+h2 a,h3 a,nav a {color:inherit}
+h2 a:hover,h3 a:hover,nav a:hover {text-decoration:none; color:var(--accent)}
+button,input {color:inherit; font:inherit; background:none; border:0; padding:0}
+button {cursor:pointer}
+:focus-visible {outline:2px solid var(--accent); outline-offset:4px}
+.icon {display:block; width:1.18em; height:1.18em; flex-shrink:0}
+header {border-bottom:1px solid var(--line); background:var(--bg)}
+.bar,nav,.contact,.contact a,.actions,.actions a,.actions button,.page-title,.filter {display:flex; align-items:center}
+.bar {height:4.4rem; justify-content:flex-end}
+nav {gap:2rem; font-size:.975rem; font-weight:500; height:100%}
+nav a {display:grid; align-items:center; height:100%; position:relative}
+nav a[aria-current] {color:var(--accent); font-weight:600}
+nav a[aria-current]::after {position:absolute; content:""; inset:auto 0 -1px; height:3px; background:currentColor; border-radius:2px 2px 0 0}
+.theme {margin-left:1.7rem; padding:0 0 0 1.45rem; border-left:1px solid var(--line); font-size:1.1rem}
+.theme:hover {color:var(--accent)}
+.sun,[data-theme="dark"] .moon {display:none}
+[data-theme="dark"] .sun {display:block}
+main {padding-block:3.25rem 4.3rem}
+section+section {margin-top:2.85rem}
+.bio {display:grid; grid-template-columns:minmax(0,1fr) 218px; column-gap:clamp(32px,6vw,84px); align-content:start}
+.bio h1 {font-size:2.95rem}
+h1 span {display:inline-block; color:var(--muted); font-size:.57em; font-weight:400; letter-spacing:0; margin-left:.4rem; vertical-align:.1em}
+h1 [lang] {font-family:"Kaiti SC",STKaiti,KaiTi,"Songti SC",serif; letter-spacing:.05em}
+.role {margin-top:.35rem; color:var(--muted); font-size:1.1rem}
+.portrait {width:100%; height:auto; grid-area:1/2/4/3; align-self:center; border-radius:10px; box-shadow:0 3px 16px #1b183017,0 0 0 1px #1b18300c}
+.intro {margin-top:1.45rem; font-size:1.065rem; line-height:1.7; letter-spacing:-.008em}
+.intro p+p {margin-top:.85rem}
+.intro a {font-weight:510}
+.intro p a:last-child {white-space:nowrap}
+.paper h3, .role {text-wrap:balance}
+.intro p {text-wrap:pretty}
+.contact {margin-top:1.45rem; gap:1.65rem; font-size:1rem; flex-wrap:wrap}
+.contact a {gap:.52rem; font-weight:550}
+.news h2 {margin-bottom:1.05rem}
+.announcement {display:flex; gap:2.2rem; align-items:baseline}
+.announcement time {flex-shrink:0; font-size:.95rem; font-weight:600; font-variant-numeric:tabular-nums}
+.announcement a {font-weight:600}
+.paper {display:grid; grid-template-columns:30% minmax(0,1fr); gap:18px 30px; scroll-margin-top:2rem}
+.paper strong {color:var(--ink); font-weight:620}
+.figure {display:block; padding:9px; border-radius:7px; border:1px solid #e6e6ea; box-shadow:0 2px 8px #1818320d; background:white; cursor:zoom-in; align-self:start; margin-top:3px}
+.figure:hover {box-shadow:0 3px 12px #18183224}
+.figure img {display:block; height:auto; width:100%}
+.authors {margin-top:.45rem; font-size:.965rem; line-height:1.55}
+.venue {margin-top:.15rem; color:var(--muted); font-size:.95rem}
+.venue b {font-weight:600}
+.actions {gap:.55rem; flex-wrap:wrap; margin-top:.85rem}
+.actions a,.actions button {border:1px solid var(--edge); border-radius:5px; padding:.32rem .72rem; gap:.4rem; font-weight:530; line-height:1.45; color:var(--body); font-size:.875rem}
+.actions a:hover,.actions button:hover,.actions button[aria-expanded="true"] {background:var(--wash); color:var(--accent); border-color:var(--accent); text-decoration:none}
+pre {background:var(--panel); border-radius:7px; padding:1.25rem; margin:0; grid-column:1/-1; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.9rem; user-select:all}
+dialog {background:white; border:0; padding:2.8rem 1rem 1rem; width:min(95vw,1300px); border-radius:10px}
+dialog::backdrop {background:#080b1dba}
+dialog img {width:100%; display:block; object-fit:contain; max-height:76vh}
+dialog button {position:absolute; top:.35rem; right:.4rem; padding:.35rem; color:#252529; font-size:1.2rem}
+.page-title {justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:2.4rem}
+.filter {gap:.6rem; padding:.4rem .8rem; border:1px solid var(--edge); border-radius:6px; color:var(--muted)}
+.filter input {width:12rem; color:var(--body)}
+.filter:focus-within {outline:2px solid var(--accent)}
+.filter input:focus-visible {outline:0}
+.cv h2,.year h2 {font-size:1.45rem; margin-bottom:1rem}
+.cv section+section {margin-top:2.25rem}
+dl {display:grid; grid-template-columns:26% 1fr; gap:.6rem 1.5rem}
+dt {font-weight:550; color:var(--ink)}
+dt small {display:block; font-weight:400; color:var(--muted); font-size:.875rem}
+.education {row-gap:1.5rem}
+.education h3 {font-size:1.05rem; margin-bottom:.15rem}
+.education p {color:var(--muted); margin-top:.35rem; font-size:.96rem}
+@media(max-width:850px) {
+  .bio {grid-template-columns:1fr 185px; column-gap:30px}
+  .bio h1 {font-size:2.45rem}
+  .intro,.role {font-size:1rem}
+  .portrait {align-self:start}
+  .paper {column-gap:22px}
+  .announcement {gap:1.25rem}
+}
+@media(max-width:680px) {
+  .bar {height:3.85rem}
+  nav {gap:clamp(.8rem,4.6vw,1.6rem); font-size:.92rem}
+  .theme {padding-left:.75rem; margin-left:.85rem; font-size:1rem}
+  main {padding-block:2rem 3rem}
+  .bio {grid-template-columns:1fr 24%; column-gap:1rem; grid-template-rows:auto auto auto}
+  .bio h1 {font-size:clamp(1.75rem,7vw,2.4rem); align-self:end}
+  .bio h1 span {margin-left:.1em; font-size:.55em}
+  .role {font-size:.94rem; line-height:1.5; margin-top:.5rem}
+  .portrait {grid-row:1/3; align-self:center; max-width:128px; justify-self:end}
+  .intro {grid-column:1/-1; margin-top:1.55rem}
+  .contact {gap:.6rem 1.25rem; font-size:.94rem; margin-top:1.15rem}
+  section+section {margin-top:2.25rem}
+  h2 {font-size:1.4rem; margin-bottom:1.15rem; gap:1rem}
+  .announcement {display:block}
+  .announcement time {color:var(--muted); font-size:.89rem}
+  .announcement p {margin-top:.25rem}
+  .paper {grid-template-columns:1fr; gap:1rem}
+  .figure {width:min(100%,410px); margin:0 auto}
+  .actions a,.actions button {min-height:38px}
+  .page-title {margin-bottom:2rem}
+  .page-title h1 {font-size:2rem}
+  .filter {width:100%}
+  .filter input {flex:1; min-width:0}
+  dl {grid-template-columns:1fr; gap:.15rem}
+  dt:not(:first-child) {margin-top:1rem}
+  .education {row-gap:.3rem}
+  .education dt {font-size:.92rem; color:var(--muted)}
+  dt small {display:inline}
+}
+@media(max-width:370px) {
+  .bio h1 span {display:block; margin:.3rem 0 0}
+  .contact {font-size:.875rem; gap:.75rem}
+  .theme {margin-left:.6rem; padding-left:.55rem}
+  nav {font-size:.87rem}
+}
+@media print {
+  @page {margin:16mm}
+  :root,:root[data-theme] {color-scheme:light; --ink:black; --body:#222; --bg:white; --muted:#333; --accent:#8d0d58; --line:#ccc; font-size:11pt}
+  .wrap {width:100%}
+  header,.theme,.actions,.filter,dialog {display:none}
+  main {padding:0}
+  .page-title {margin-bottom:1.4rem}
+  .cv section+section {margin-top:1.35rem}
+  .cv h2 {margin-bottom:.5rem}
+  .cv dl {grid-template-columns:27% 1fr; gap:.3rem 1.3rem}
+  .cv .education {row-gap:.85rem}
+  dt:not(:first-child) {margin-top:0}
+  .cv section,.paper {break-inside:avoid}
+}
